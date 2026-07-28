@@ -9,8 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PowerFactorRouteImport } from './routes/power-factor'
+import { Route as MaximumDemandRouteImport } from './routes/maximum-demand'
+import { Route as MandalsRouteImport } from './routes/mandals'
+import { Route as LoadUtilisationRouteImport } from './routes/load-utilisation'
+import { Route as GramPanchayatRouteImport } from './routes/gram-panchayat'
+import { Route as ExecutiveRouteImport } from './routes/executive'
+import { Route as ConsumersRouteImport } from './routes/consumers'
 import { Route as IndexRouteImport } from './routes/index'
 
+const PowerFactorRoute = PowerFactorRouteImport.update({
+  id: '/power-factor',
+  path: '/power-factor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaximumDemandRoute = MaximumDemandRouteImport.update({
+  id: '/maximum-demand',
+  path: '/maximum-demand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MandalsRoute = MandalsRouteImport.update({
+  id: '/mandals',
+  path: '/mandals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoadUtilisationRoute = LoadUtilisationRouteImport.update({
+  id: '/load-utilisation',
+  path: '/load-utilisation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GramPanchayatRoute = GramPanchayatRouteImport.update({
+  id: '/gram-panchayat',
+  path: '/gram-panchayat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExecutiveRoute = ExecutiveRouteImport.update({
+  id: '/executive',
+  path: '/executive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsumersRoute = ConsumersRouteImport.update({
+  id: '/consumers',
+  path: '/consumers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +61,130 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/consumers': typeof ConsumersRoute
+  '/executive': typeof ExecutiveRoute
+  '/gram-panchayat': typeof GramPanchayatRoute
+  '/load-utilisation': typeof LoadUtilisationRoute
+  '/mandals': typeof MandalsRoute
+  '/maximum-demand': typeof MaximumDemandRoute
+  '/power-factor': typeof PowerFactorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/consumers': typeof ConsumersRoute
+  '/executive': typeof ExecutiveRoute
+  '/gram-panchayat': typeof GramPanchayatRoute
+  '/load-utilisation': typeof LoadUtilisationRoute
+  '/mandals': typeof MandalsRoute
+  '/maximum-demand': typeof MaximumDemandRoute
+  '/power-factor': typeof PowerFactorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/consumers': typeof ConsumersRoute
+  '/executive': typeof ExecutiveRoute
+  '/gram-panchayat': typeof GramPanchayatRoute
+  '/load-utilisation': typeof LoadUtilisationRoute
+  '/mandals': typeof MandalsRoute
+  '/maximum-demand': typeof MaximumDemandRoute
+  '/power-factor': typeof PowerFactorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/consumers'
+    | '/executive'
+    | '/gram-panchayat'
+    | '/load-utilisation'
+    | '/mandals'
+    | '/maximum-demand'
+    | '/power-factor'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/consumers'
+    | '/executive'
+    | '/gram-panchayat'
+    | '/load-utilisation'
+    | '/mandals'
+    | '/maximum-demand'
+    | '/power-factor'
+  id:
+    | '__root__'
+    | '/'
+    | '/consumers'
+    | '/executive'
+    | '/gram-panchayat'
+    | '/load-utilisation'
+    | '/mandals'
+    | '/maximum-demand'
+    | '/power-factor'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConsumersRoute: typeof ConsumersRoute
+  ExecutiveRoute: typeof ExecutiveRoute
+  GramPanchayatRoute: typeof GramPanchayatRoute
+  LoadUtilisationRoute: typeof LoadUtilisationRoute
+  MandalsRoute: typeof MandalsRoute
+  MaximumDemandRoute: typeof MaximumDemandRoute
+  PowerFactorRoute: typeof PowerFactorRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/power-factor': {
+      id: '/power-factor'
+      path: '/power-factor'
+      fullPath: '/power-factor'
+      preLoaderRoute: typeof PowerFactorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maximum-demand': {
+      id: '/maximum-demand'
+      path: '/maximum-demand'
+      fullPath: '/maximum-demand'
+      preLoaderRoute: typeof MaximumDemandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mandals': {
+      id: '/mandals'
+      path: '/mandals'
+      fullPath: '/mandals'
+      preLoaderRoute: typeof MandalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/load-utilisation': {
+      id: '/load-utilisation'
+      path: '/load-utilisation'
+      fullPath: '/load-utilisation'
+      preLoaderRoute: typeof LoadUtilisationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gram-panchayat': {
+      id: '/gram-panchayat'
+      path: '/gram-panchayat'
+      fullPath: '/gram-panchayat'
+      preLoaderRoute: typeof GramPanchayatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/executive': {
+      id: '/executive'
+      path: '/executive'
+      fullPath: '/executive'
+      preLoaderRoute: typeof ExecutiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consumers': {
+      id: '/consumers'
+      path: '/consumers'
+      fullPath: '/consumers'
+      preLoaderRoute: typeof ConsumersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +197,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConsumersRoute: ConsumersRoute,
+  ExecutiveRoute: ExecutiveRoute,
+  GramPanchayatRoute: GramPanchayatRoute,
+  LoadUtilisationRoute: LoadUtilisationRoute,
+  MandalsRoute: MandalsRoute,
+  MaximumDemandRoute: MaximumDemandRoute,
+  PowerFactorRoute: PowerFactorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
