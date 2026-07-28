@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "GP Electricity Dashboard — Telangana Panchayat Raj" },
       {
         property: "og:description",
-        content: "Consumption, billing, dues and AI risk analytics for Gram Panchayat electricity services.",
+        content: "Live KPI dashboard of Gram Panchayat electricity consumption, billing, dues, arrears and risk across mandals.",
       },
     ],
   }),

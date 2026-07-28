@@ -84,15 +84,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GP Vidyut BI — Panchayat Electricity Analytics" },
+      { title: "GP Electricity Dashboard — Telangana Panchayat Raj" },
       {
         name: "description",
         content:
-          "AI-powered electricity business intelligence for Telangana Gram Panchayats: consumption, dues, power factor and risk analytics.",
+          "Live KPI dashboard of Gram Panchayat electricity consumption, billing, dues, arrears and risk across mandals.",
       },
       { name: "author", content: "Telangana Panchayat Raj Department" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "GP Electricity Dashboard — Telangana Panchayat Raj" },
+      { name: "twitter:title", content: "GP Electricity Dashboard — Telangana Panchayat Raj" },
+      { property: "og:description", content: "Live KPI dashboard of Gram Panchayat electricity consumption, billing, dues, arrears and risk across mandals." },
+      { name: "twitter:description", content: "Live KPI dashboard of Gram Panchayat electricity consumption, billing, dues, arrears and risk across mandals." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5763e308-a1e3-4859-858c-b48c35b37efa/id-preview-328c77d1--da0ceaa9-383e-44d8-bdbb-af42a506c777.lovable.app-1785246877518.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5763e308-a1e3-4859-858c-b48c35b37efa/id-preview-328c77d1--da0ceaa9-383e-44d8-bdbb-af42a506c777.lovable.app-1785246877518.png" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
