@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PowerFactorRouteImport } from './routes/power-factor'
 import { Route as MandalsRouteImport } from './routes/mandals'
 import { Route as GramPanchayatRouteImport } from './routes/gram-panchayat'
 import { Route as ExecutiveRouteImport } from './routes/executive'
 import { Route as ConsumersRouteImport } from './routes/consumers'
 import { Route as IndexRouteImport } from './routes/index'
 
+const PowerFactorRoute = PowerFactorRouteImport.update({
+  id: '/power-factor',
+  path: '/power-factor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MandalsRoute = MandalsRouteImport.update({
   id: '/mandals',
   path: '/mandals',
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/executive': typeof ExecutiveRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/mandals': typeof MandalsRoute
+  '/power-factor': typeof PowerFactorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/executive': typeof ExecutiveRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/mandals': typeof MandalsRoute
+  '/power-factor': typeof PowerFactorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,12 +70,25 @@ export interface FileRoutesById {
   '/executive': typeof ExecutiveRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/mandals': typeof MandalsRoute
+  '/power-factor': typeof PowerFactorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/consumers' | '/executive' | '/gram-panchayat' | '/mandals'
+  fullPaths:
+    | '/'
+    | '/consumers'
+    | '/executive'
+    | '/gram-panchayat'
+    | '/mandals'
+    | '/power-factor'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/consumers' | '/executive' | '/gram-panchayat' | '/mandals'
+  to:
+    | '/'
+    | '/consumers'
+    | '/executive'
+    | '/gram-panchayat'
+    | '/mandals'
+    | '/power-factor'
   id:
     | '__root__'
     | '/'
@@ -75,6 +96,7 @@ export interface FileRouteTypes {
     | '/executive'
     | '/gram-panchayat'
     | '/mandals'
+    | '/power-factor'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -83,10 +105,18 @@ export interface RootRouteChildren {
   ExecutiveRoute: typeof ExecutiveRoute
   GramPanchayatRoute: typeof GramPanchayatRoute
   MandalsRoute: typeof MandalsRoute
+  PowerFactorRoute: typeof PowerFactorRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/power-factor': {
+      id: '/power-factor'
+      path: '/power-factor'
+      fullPath: '/power-factor'
+      preLoaderRoute: typeof PowerFactorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mandals': {
       id: '/mandals'
       path: '/mandals'
@@ -131,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExecutiveRoute: ExecutiveRoute,
   GramPanchayatRoute: GramPanchayatRoute,
   MandalsRoute: MandalsRoute,
+  PowerFactorRoute: PowerFactorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
