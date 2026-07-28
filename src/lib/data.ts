@@ -53,7 +53,7 @@ export function serviceTypeLabel(code: string) {
   return SERVICE_TYPES.find((s) => s.code === code)?.label ?? code;
 }
 
-export const METER_STATUS: Record<string, string> | Map<string, string> = new Map([
+export const METER_STATUS = new Map<string, string>([
   ["1", "Normal"],
   ["2", "Stuck"],
   ["3", "No Reading"],
@@ -61,10 +61,10 @@ export const METER_STATUS: Record<string, string> | Map<string, string> = new Ma
   ["9", "Locked"],
   ["11", "Burnt"],
   ["12", "Bypassed"],
-]) as Map<string, string>;
+]);
 
 export function meterStatusLabel(code: string) {
-  return (METER_STATUS as Map<string, string>).get(code) ?? `Code ${code}`;
+  return METER_STATUS.get(code) ?? `Code ${code}`;
 }
 
 export const uniq = (values: string[]) => Array.from(new Set(values)).sort();
