@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PowerFactorRouteImport } from './routes/power-factor'
+import { Route as MaximumDemandRouteImport } from './routes/maximum-demand'
 import { Route as MandalsRouteImport } from './routes/mandals'
 import { Route as GramPanchayatRouteImport } from './routes/gram-panchayat'
 import { Route as ExecutiveRouteImport } from './routes/executive'
@@ -19,6 +20,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const PowerFactorRoute = PowerFactorRouteImport.update({
   id: '/power-factor',
   path: '/power-factor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaximumDemandRoute = MaximumDemandRouteImport.update({
+  id: '/maximum-demand',
+  path: '/maximum-demand',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MandalsRoute = MandalsRouteImport.update({
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/executive': typeof ExecutiveRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/mandals': typeof MandalsRoute
+  '/maximum-demand': typeof MaximumDemandRoute
   '/power-factor': typeof PowerFactorRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/executive': typeof ExecutiveRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/mandals': typeof MandalsRoute
+  '/maximum-demand': typeof MaximumDemandRoute
   '/power-factor': typeof PowerFactorRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/executive': typeof ExecutiveRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/mandals': typeof MandalsRoute
+  '/maximum-demand': typeof MaximumDemandRoute
   '/power-factor': typeof PowerFactorRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/executive'
     | '/gram-panchayat'
     | '/mandals'
+    | '/maximum-demand'
     | '/power-factor'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/executive'
     | '/gram-panchayat'
     | '/mandals'
+    | '/maximum-demand'
     | '/power-factor'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/executive'
     | '/gram-panchayat'
     | '/mandals'
+    | '/maximum-demand'
     | '/power-factor'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   ExecutiveRoute: typeof ExecutiveRoute
   GramPanchayatRoute: typeof GramPanchayatRoute
   MandalsRoute: typeof MandalsRoute
+  MaximumDemandRoute: typeof MaximumDemandRoute
   PowerFactorRoute: typeof PowerFactorRoute
 }
 
@@ -115,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/power-factor'
       fullPath: '/power-factor'
       preLoaderRoute: typeof PowerFactorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maximum-demand': {
+      id: '/maximum-demand'
+      path: '/maximum-demand'
+      fullPath: '/maximum-demand'
+      preLoaderRoute: typeof MaximumDemandRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mandals': {
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExecutiveRoute: ExecutiveRoute,
   GramPanchayatRoute: GramPanchayatRoute,
   MandalsRoute: MandalsRoute,
+  MaximumDemandRoute: MaximumDemandRoute,
   PowerFactorRoute: PowerFactorRoute,
 }
 export const routeTree = rootRouteImport
