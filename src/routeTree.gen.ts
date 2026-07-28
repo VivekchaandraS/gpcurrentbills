@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as MandalsRouteImport } from './routes/mandals'
 import { Route as GramPanchayatRouteImport } from './routes/gram-panchayat'
 import { Route as ExecutiveRouteImport } from './routes/executive'
+import { Route as ConsumersRouteImport } from './routes/consumers'
 import { Route as IndexRouteImport } from './routes/index'
 
 const MandalsRoute = MandalsRouteImport.update({
@@ -29,6 +30,11 @@ const ExecutiveRoute = ExecutiveRouteImport.update({
   path: '/executive',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsumersRoute = ConsumersRouteImport.update({
+  id: '/consumers',
+  path: '/consumers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -37,12 +43,14 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/mandals': typeof MandalsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/mandals': typeof MandalsRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/mandals': typeof MandalsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/executive' | '/gram-panchayat' | '/mandals'
+  fullPaths: '/' | '/consumers' | '/executive' | '/gram-panchayat' | '/mandals'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/executive' | '/gram-panchayat' | '/mandals'
-  id: '__root__' | '/' | '/executive' | '/gram-panchayat' | '/mandals'
+  to: '/' | '/consumers' | '/executive' | '/gram-panchayat' | '/mandals'
+  id:
+    | '__root__'
+    | '/'
+    | '/consumers'
+    | '/executive'
+    | '/gram-panchayat'
+    | '/mandals'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConsumersRoute: typeof ConsumersRoute
   ExecutiveRoute: typeof ExecutiveRoute
   GramPanchayatRoute: typeof GramPanchayatRoute
   MandalsRoute: typeof MandalsRoute
@@ -92,6 +108,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExecutiveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/consumers': {
+      id: '/consumers'
+      path: '/consumers'
+      fullPath: '/consumers'
+      preLoaderRoute: typeof ConsumersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConsumersRoute: ConsumersRoute,
   ExecutiveRoute: ExecutiveRoute,
   GramPanchayatRoute: GramPanchayatRoute,
   MandalsRoute: MandalsRoute,
