@@ -9,18 +9,57 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WaterWorksRouteImport } from './routes/water-works'
+import { Route as StreetLightsRouteImport } from './routes/street-lights'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as RiskRouteImport } from './routes/risk'
+import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as PowerFactorRouteImport } from './routes/power-factor'
+import { Route as PeerComparisonRouteImport } from './routes/peer-comparison'
 import { Route as MaximumDemandRouteImport } from './routes/maximum-demand'
 import { Route as MandalsRouteImport } from './routes/mandals'
 import { Route as LoadUtilisationRouteImport } from './routes/load-utilisation'
 import { Route as GramPanchayatRouteImport } from './routes/gram-panchayat'
+import { Route as FinancialRouteImport } from './routes/financial'
 import { Route as ExecutiveRouteImport } from './routes/executive'
 import { Route as ConsumersRouteImport } from './routes/consumers'
+import { Route as AiInsightsRouteImport } from './routes/ai-insights'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServiceScnoRouteImport } from './routes/service.$scno'
 
+const WaterWorksRoute = WaterWorksRouteImport.update({
+  id: '/water-works',
+  path: '/water-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StreetLightsRoute = StreetLightsRouteImport.update({
+  id: '/street-lights',
+  path: '/street-lights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskRoute = RiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PowerFactorRoute = PowerFactorRouteImport.update({
   id: '/power-factor',
   path: '/power-factor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PeerComparisonRoute = PeerComparisonRouteImport.update({
+  id: '/peer-comparison',
+  path: '/peer-comparison',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaximumDemandRoute = MaximumDemandRouteImport.update({
@@ -43,6 +82,11 @@ const GramPanchayatRoute = GramPanchayatRouteImport.update({
   path: '/gram-panchayat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FinancialRoute = FinancialRouteImport.update({
+  id: '/financial',
+  path: '/financial',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExecutiveRoute = ExecutiveRouteImport.update({
   id: '/executive',
   path: '/executive',
@@ -53,94 +97,209 @@ const ConsumersRoute = ConsumersRouteImport.update({
   path: '/consumers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiInsightsRoute = AiInsightsRouteImport.update({
+  id: '/ai-insights',
+  path: '/ai-insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServiceScnoRoute = ServiceScnoRouteImport.update({
+  id: '/service/$scno',
+  path: '/service/$scno',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-insights': typeof AiInsightsRoute
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
+  '/financial': typeof FinancialRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/load-utilisation': typeof LoadUtilisationRoute
   '/mandals': typeof MandalsRoute
   '/maximum-demand': typeof MaximumDemandRoute
+  '/peer-comparison': typeof PeerComparisonRoute
   '/power-factor': typeof PowerFactorRoute
+  '/reports': typeof ReportsRoute
+  '/risk': typeof RiskRoute
+  '/settings': typeof SettingsRoute
+  '/street-lights': typeof StreetLightsRoute
+  '/water-works': typeof WaterWorksRoute
+  '/service/$scno': typeof ServiceScnoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-insights': typeof AiInsightsRoute
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
+  '/financial': typeof FinancialRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/load-utilisation': typeof LoadUtilisationRoute
   '/mandals': typeof MandalsRoute
   '/maximum-demand': typeof MaximumDemandRoute
+  '/peer-comparison': typeof PeerComparisonRoute
   '/power-factor': typeof PowerFactorRoute
+  '/reports': typeof ReportsRoute
+  '/risk': typeof RiskRoute
+  '/settings': typeof SettingsRoute
+  '/street-lights': typeof StreetLightsRoute
+  '/water-works': typeof WaterWorksRoute
+  '/service/$scno': typeof ServiceScnoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-insights': typeof AiInsightsRoute
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
+  '/financial': typeof FinancialRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/load-utilisation': typeof LoadUtilisationRoute
   '/mandals': typeof MandalsRoute
   '/maximum-demand': typeof MaximumDemandRoute
+  '/peer-comparison': typeof PeerComparisonRoute
   '/power-factor': typeof PowerFactorRoute
+  '/reports': typeof ReportsRoute
+  '/risk': typeof RiskRoute
+  '/settings': typeof SettingsRoute
+  '/street-lights': typeof StreetLightsRoute
+  '/water-works': typeof WaterWorksRoute
+  '/service/$scno': typeof ServiceScnoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ai-insights'
     | '/consumers'
     | '/executive'
+    | '/financial'
     | '/gram-panchayat'
     | '/load-utilisation'
     | '/mandals'
     | '/maximum-demand'
+    | '/peer-comparison'
     | '/power-factor'
+    | '/reports'
+    | '/risk'
+    | '/settings'
+    | '/street-lights'
+    | '/water-works'
+    | '/service/$scno'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ai-insights'
     | '/consumers'
     | '/executive'
+    | '/financial'
     | '/gram-panchayat'
     | '/load-utilisation'
     | '/mandals'
     | '/maximum-demand'
+    | '/peer-comparison'
     | '/power-factor'
+    | '/reports'
+    | '/risk'
+    | '/settings'
+    | '/street-lights'
+    | '/water-works'
+    | '/service/$scno'
   id:
     | '__root__'
     | '/'
+    | '/ai-insights'
     | '/consumers'
     | '/executive'
+    | '/financial'
     | '/gram-panchayat'
     | '/load-utilisation'
     | '/mandals'
     | '/maximum-demand'
+    | '/peer-comparison'
     | '/power-factor'
+    | '/reports'
+    | '/risk'
+    | '/settings'
+    | '/street-lights'
+    | '/water-works'
+    | '/service/$scno'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiInsightsRoute: typeof AiInsightsRoute
   ConsumersRoute: typeof ConsumersRoute
   ExecutiveRoute: typeof ExecutiveRoute
+  FinancialRoute: typeof FinancialRoute
   GramPanchayatRoute: typeof GramPanchayatRoute
   LoadUtilisationRoute: typeof LoadUtilisationRoute
   MandalsRoute: typeof MandalsRoute
   MaximumDemandRoute: typeof MaximumDemandRoute
+  PeerComparisonRoute: typeof PeerComparisonRoute
   PowerFactorRoute: typeof PowerFactorRoute
+  ReportsRoute: typeof ReportsRoute
+  RiskRoute: typeof RiskRoute
+  SettingsRoute: typeof SettingsRoute
+  StreetLightsRoute: typeof StreetLightsRoute
+  WaterWorksRoute: typeof WaterWorksRoute
+  ServiceScnoRoute: typeof ServiceScnoRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/water-works': {
+      id: '/water-works'
+      path: '/water-works'
+      fullPath: '/water-works'
+      preLoaderRoute: typeof WaterWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/street-lights': {
+      id: '/street-lights'
+      path: '/street-lights'
+      fullPath: '/street-lights'
+      preLoaderRoute: typeof StreetLightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk': {
+      id: '/risk'
+      path: '/risk'
+      fullPath: '/risk'
+      preLoaderRoute: typeof RiskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/power-factor': {
       id: '/power-factor'
       path: '/power-factor'
       fullPath: '/power-factor'
       preLoaderRoute: typeof PowerFactorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/peer-comparison': {
+      id: '/peer-comparison'
+      path: '/peer-comparison'
+      fullPath: '/peer-comparison'
+      preLoaderRoute: typeof PeerComparisonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maximum-demand': {
@@ -171,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GramPanchayatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/financial': {
+      id: '/financial'
+      path: '/financial'
+      fullPath: '/financial'
+      preLoaderRoute: typeof FinancialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/executive': {
       id: '/executive'
       path: '/executive'
@@ -185,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsumersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-insights': {
+      id: '/ai-insights'
+      path: '/ai-insights'
+      fullPath: '/ai-insights'
+      preLoaderRoute: typeof AiInsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -192,18 +365,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/service/$scno': {
+      id: '/service/$scno'
+      path: '/service/$scno'
+      fullPath: '/service/$scno'
+      preLoaderRoute: typeof ServiceScnoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiInsightsRoute: AiInsightsRoute,
   ConsumersRoute: ConsumersRoute,
   ExecutiveRoute: ExecutiveRoute,
+  FinancialRoute: FinancialRoute,
   GramPanchayatRoute: GramPanchayatRoute,
   LoadUtilisationRoute: LoadUtilisationRoute,
   MandalsRoute: MandalsRoute,
   MaximumDemandRoute: MaximumDemandRoute,
+  PeerComparisonRoute: PeerComparisonRoute,
   PowerFactorRoute: PowerFactorRoute,
+  ReportsRoute: ReportsRoute,
+  RiskRoute: RiskRoute,
+  SettingsRoute: SettingsRoute,
+  StreetLightsRoute: StreetLightsRoute,
+  WaterWorksRoute: WaterWorksRoute,
+  ServiceScnoRoute: ServiceScnoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
