@@ -11,6 +11,7 @@ export interface FilterState {
   gp: string | null;
   serviceType: string | null;
   view: ViewLevel;
+  month: string;
 }
 
 const EMPTY: FilterState = {
@@ -21,6 +22,7 @@ const EMPTY: FilterState = {
   gp: null,
   serviceType: null,
   view: "district",
+  month: DEFAULT_MONTH_ID,
 };
 
 const KEY = "gp-electricity-filters";
@@ -32,6 +34,9 @@ interface Ctx {
   setFilter: (patch: Partial<FilterState>) => void;
   reset: () => void;
   filtered: Record[];
+  prevFiltered: Record[];
+  month: MonthMeta;
+  prevMonth: MonthMeta | null;
   favourites: string[];
   toggleFavourite: (gp: string) => void;
   theme: "light" | "dark";
@@ -130,9 +135,12 @@ export function FilterProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const filtered = useMemo(
-    () =>
-      records.filter(
+  const month = useMemo(() => monthById(filters.month), [filters.month]);
+  const prevMonth = useMemo(() => previousMonth(month.id), [month]);
+
+  const match = useCallback(
+    (rows: Record[]) =>
+      rows.filter(
         (r) =>
           (!filters.division || r.division === filters.division) &&
           (!filters.subdivision || r.subdivision === filters.subdivision) &&
@@ -144,9 +152,24 @@ export function FilterProvider({ children }: { children: ReactNode }) {
     [filters],
   );
 
+  const filtered = useMemo(() => match(month.records), [match, month]);
+  const prevFiltered = useMemo(() => (prevMonth ? match(prevMonth.records) : []), [match, prevMonth]);
+
   const value = useMemo(
-    () => ({ filters, setFilter, reset, filtered, favourites, toggleFavourite, theme, toggleTheme }),
-    [filters, setFilter, reset, filtered, favourites, toggleFavourite, theme, toggleTheme],
+    () => ({
+      filters,
+      setFilter,
+      reset,
+      filtered,
+      prevFiltered,
+      month,
+      prevMonth,
+      favourites,
+      toggleFavourite,
+      theme,
+      toggleTheme,
+    }),
+    [filters, setFilter, reset, filtered, prevFiltered, month, prevMonth, favourites, toggleFavourite, theme, toggleTheme],
   );
 
   return <FilterContext.Provider value={value}>{children}</FilterContext.Provider>;
