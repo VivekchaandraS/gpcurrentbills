@@ -1,4 +1,5 @@
-import raw from "@/data/records.json";
+import july from "@/data/records-2026-07.json";
+import august from "@/data/records-2026-08.json";
 
 export interface Record {
   scno: string;
