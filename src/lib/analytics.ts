@@ -287,3 +287,115 @@ export function downloadCsv(filename: string, headers: string[], rows: (string |
   a.click();
   URL.revokeObjectURL(url);
 }
+
+/* ---------------- Month-on-month comparison ---------------- */
+
+export interface Delta {
+  prev: number;
+  curr: number;
+  change: number;
+  pct: number;
+}
+
+export function delta(prev: number, curr: number): Delta {
+  const change = curr - prev;
+  return { prev, curr, change, pct: prev > 0 ? (change / prev) * 100 : curr > 0 ? 100 : 0 };
+}
+
+export function formatDelta(d: Delta, format: (n: number) => string) {
+  const sign = d.change > 0 ? "+" : d.change < 0 ? "−" : "";
+  return `${sign}${format(Math.abs(d.change))} (${sign}${Math.abs(d.pct).toFixed(1)}%)`;
+}
+
+export interface CompareRow {
+  key: string;
+  prev: Aggregate | null;
+  curr: Aggregate | null;
+  kwh: Delta;
+  bill: Delta;
+  arrears: Delta;
+  due: Delta;
+  services: Delta;
+}
+
+export function compareGroups(prevRows: Record[], currRows: Record[], key: keyof Record): CompareRow[] {
+  const p = new Map(groupBy(prevRows, key).map((a) => [a.key, a]));
+  const c = new Map(groupBy(currRows, key).map((a) => [a.key, a]));
+  const keys = Array.from(new Set([...p.keys(), ...c.keys()])).sort();
+  return keys.map((k) => {
+    const prev = p.get(k) ?? null;
+    const curr = c.get(k) ?? null;
+    const v = (a: Aggregate | null, f: (x: Aggregate) => number) => (a ? f(a) : 0);
+    return {
+      key: k,
+      prev,
+      curr,
+      kwh: delta(v(prev, (x) => x.kwh), v(curr, (x) => x.kwh)),
+      bill: delta(v(prev, (x) => x.bill), v(curr, (x) => x.bill)),
+      arrears: delta(v(prev, (x) => x.arrears), v(curr, (x) => x.arrears)),
+      due: delta(v(prev, (x) => x.due), v(curr, (x) => x.due)),
+      services: delta(v(prev, (x) => x.services), v(curr, (x) => x.services)),
+    };
+  });
+}
+
+export interface ServiceCompare {
+  scno: string;
+  name: string;
+  gp: string;
+  mandal: string;
+  subCat: string;
+  prev: Record | null;
+  curr: Record | null;
+  kwh: Delta;
+  bill: Delta;
+  arrears: Delta;
+  due: Delta;
+  status: "Both months" | "New this month" | "Missing this month";
+}
+
+export function compareServices(prevRows: Record[], currRows: Record[]): ServiceCompare[] {
+  const p = new Map(prevRows.map((r) => [r.scno, r]));
+  const c = new Map(currRows.map((r) => [r.scno, r]));
+  const keys = Array.from(new Set([...p.keys(), ...c.keys()]));
+  return keys.map((k) => {
+    const prev = p.get(k) ?? null;
+    const curr = c.get(k) ?? null;
+    const ref = (curr ?? prev)!;
+    const v = (r: Record | null, f: (x: Record) => number) => (r ? f(r) : 0);
+    return {
+      scno: k,
+      name: ref.name,
+      gp: ref.gp,
+      mandal: ref.mandal,
+      subCat: ref.subCat,
+      prev,
+      curr,
+      kwh: delta(v(prev, (x) => x.kwh), v(curr, (x) => x.kwh)),
+      bill: delta(v(prev, (x) => x.bill), v(curr, (x) => x.bill)),
+      arrears: delta(v(prev, (x) => x.arrears), v(curr, (x) => x.arrears)),
+      due: delta(v(prev, (x) => x.due), v(curr, (x) => x.due)),
+      status: prev && curr ? "Both months" : curr ? "New this month" : "Missing this month",
+    };
+  });
+}
+
+export function trendRisk(prev: Record | null, curr: Record) {
+  const reasons: string[] = [];
+  let extra = 0;
+  if (prev) {
+    if (prev.kwh > 0 && curr.kwh > prev.kwh * 1.5) {
+      extra += 8;
+      reasons.push(`Consumption rose ${(((curr.kwh - prev.kwh) / prev.kwh) * 100).toFixed(0)}% vs last month`);
+    }
+    if (prev.due > 0 && curr.due > prev.due * 1.2) {
+      extra += 6;
+      reasons.push(`Outstanding due grew ${(((curr.due - prev.due) / prev.due) * 100).toFixed(0)}% vs last month`);
+    }
+    if (prev.kwh > 0 && curr.kwh === 0) {
+      extra += 5;
+      reasons.push("Meter recorded zero units after consumption last month");
+    }
+  }
+  return { extra, reasons };
+}
