@@ -23,6 +23,7 @@ import { Route as GramPanchayatRouteImport } from './routes/gram-panchayat'
 import { Route as FinancialRouteImport } from './routes/financial'
 import { Route as ExecutiveRouteImport } from './routes/executive'
 import { Route as ConsumersRouteImport } from './routes/consumers'
+import { Route as ComparisonRouteImport } from './routes/comparison'
 import { Route as AiInsightsRouteImport } from './routes/ai-insights'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServiceScnoRouteImport } from './routes/service.$scno'
@@ -97,6 +98,11 @@ const ConsumersRoute = ConsumersRouteImport.update({
   path: '/consumers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComparisonRoute = ComparisonRouteImport.update({
+  id: '/comparison',
+  path: '/comparison',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AiInsightsRoute = AiInsightsRouteImport.update({
   id: '/ai-insights',
   path: '/ai-insights',
@@ -116,6 +122,7 @@ const ServiceScnoRoute = ServiceScnoRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-insights': typeof AiInsightsRoute
+  '/comparison': typeof ComparisonRoute
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/financial': typeof FinancialRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-insights': typeof AiInsightsRoute
+  '/comparison': typeof ComparisonRoute
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/financial': typeof FinancialRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ai-insights': typeof AiInsightsRoute
+  '/comparison': typeof ComparisonRoute
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/financial': typeof FinancialRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ai-insights'
+    | '/comparison'
     | '/consumers'
     | '/executive'
     | '/financial'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ai-insights'
+    | '/comparison'
     | '/consumers'
     | '/executive'
     | '/financial'
@@ -214,6 +225,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ai-insights'
+    | '/comparison'
     | '/consumers'
     | '/executive'
     | '/financial'
@@ -234,6 +246,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiInsightsRoute: typeof AiInsightsRoute
+  ComparisonRoute: typeof ComparisonRoute
   ConsumersRoute: typeof ConsumersRoute
   ExecutiveRoute: typeof ExecutiveRoute
   FinancialRoute: typeof FinancialRoute
@@ -351,6 +364,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsumersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/comparison': {
+      id: '/comparison'
+      path: '/comparison'
+      fullPath: '/comparison'
+      preLoaderRoute: typeof ComparisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ai-insights': {
       id: '/ai-insights'
       path: '/ai-insights'
@@ -378,6 +398,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiInsightsRoute: AiInsightsRoute,
+  ComparisonRoute: ComparisonRoute,
   ConsumersRoute: ConsumersRoute,
   ExecutiveRoute: ExecutiveRoute,
   FinancialRoute: FinancialRoute,
