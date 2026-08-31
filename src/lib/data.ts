@@ -31,19 +31,49 @@ export interface Record {
   lpSurcharge: number;
 }
 
-const columns = (raw as { columns: string[] }).columns;
-const rows = (raw as { rows: unknown[][] }).rows;
+interface RawFile {
+  columns: string[];
+  month: string;
+  rows: unknown[][];
+}
 
-export const BILL_MONTH = (raw as { month: string }).month;
-
-export const records: Record[] = rows.map((r) => {
-  const o = {} as Record;
-  columns.forEach((c, i) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (o as any)[c] = r[i];
+function parse(raw: RawFile): Record[] {
+  return raw.rows.map((r) => {
+    const o = {} as Record;
+    raw.columns.forEach((c, i) => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (o as any)[c] = r[i];
+    });
+    return o;
   });
-  return o;
-});
+}
+
+export interface MonthMeta {
+  id: string;
+  label: string;
+  records: Record[];
+}
+
+export const MONTHS: MonthMeta[] = [
+  { id: "2026-07", label: (july as RawFile).month, records: parse(july as RawFile) },
+  { id: "2026-08", label: (august as RawFile).month, records: parse(august as RawFile) },
+];
+
+export const LATEST_MONTH = MONTHS[MONTHS.length - 1];
+export const DEFAULT_MONTH_ID = LATEST_MONTH.id;
+
+export function monthById(id: string): MonthMeta {
+  return MONTHS.find((m) => m.id === id) ?? LATEST_MONTH;
+}
+
+export function previousMonth(id: string): MonthMeta | null {
+  const i = MONTHS.findIndex((m) => m.id === id);
+  return i > 0 ? MONTHS[i - 1] : null;
+}
+
+export const records: Record[] = LATEST_MONTH.records;
+
+export const BILL_MONTH = LATEST_MONTH.label;
 
 export const SERVICE_TYPES: { code: string; label: string }[] = [
   { code: "WW", label: "Water Works" },
