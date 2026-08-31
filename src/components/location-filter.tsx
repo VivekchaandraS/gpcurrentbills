@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Card } from "@/components/ui/card";
-import { hierarchy } from "@/lib/data";
+import { MONTHS, hierarchy } from "@/lib/data";
 import { useFilters, type ViewLevel } from "@/lib/filter-store";
 import { cn } from "@/lib/utils";
 
@@ -114,6 +114,23 @@ export function LocationFilter() {
               </Button>
             ))}
           </div>
+        </div>
+
+        <div className="mb-3 flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            Billing Month
+          </span>
+          {MONTHS.map((m) => (
+            <Button
+              key={m.id}
+              size="sm"
+              variant={filters.month === m.id ? "default" : "outline"}
+              className="h-7 px-2.5 text-xs"
+              onClick={() => setFilter({ month: m.id })}
+            >
+              {m.label}
+            </Button>
+          ))}
         </div>
 
         <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-5">
