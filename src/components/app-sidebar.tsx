@@ -17,6 +17,7 @@ import {
   Droplets,
   Star,
   Zap,
+  CalendarRange,
 } from "lucide-react";
 import {
   Sidebar,
@@ -38,6 +39,7 @@ const analytics = [
   { title: "Mandal Dashboard", url: "/mandals", icon: MapPinned },
   { title: "Gram Panchayat", url: "/gram-panchayat", icon: Building2 },
   { title: "Highest Consumers", url: "/consumers", icon: TrendingUp },
+  { title: "Month Comparison", url: "/comparison", icon: CalendarRange },
 ];
 
 const technical = [
