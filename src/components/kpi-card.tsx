@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { type LucideIcon } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
+import { type Delta } from "@/lib/analytics";
 
 export interface KpiCardProps {
   label: string;
@@ -12,6 +13,11 @@ export interface KpiCardProps {
   to?: string;
   index?: number;
   onClick?: () => void;
+  delta?: Delta;
+  deltaFormat?: (n: number) => string;
+  /** true when an increase is a bad thing (dues, arrears) */
+  deltaInverse?: boolean;
+  deltaLabel?: string;
 }
 
 const toneMap = {
@@ -22,7 +28,21 @@ const toneMap = {
   info: "text-info bg-info/10",
 };
 
-export function KpiCard({ label, value, sub, icon: Icon, tone = "primary", to, index = 0, onClick }: KpiCardProps) {
+export function KpiCard({
+  label,
+  value,
+  sub,
+  icon: Icon,
+  tone = "primary",
+  to,
+  index = 0,
+  onClick,
+  delta,
+  deltaFormat = (n) => n.toLocaleString("en-IN", { maximumFractionDigits: 0 }),
+  deltaInverse = false,
+  deltaLabel,
+}: KpiCardProps) {
+  const good = delta ? (deltaInverse ? delta.change < 0 : delta.change > 0) : false;
   const body = (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
@@ -41,6 +61,17 @@ export function KpiCard({ label, value, sub, icon: Icon, tone = "primary", to, i
       </div>
       <p className="mt-3 truncate font-display text-2xl font-semibold">{value}</p>
       {sub ? <p className="mt-1 truncate text-xs text-muted-foreground">{sub}</p> : null}
+      {delta && delta.change !== 0 ? (
+        <p
+          className={cn(
+            "mt-1 truncate text-xs font-medium",
+            good ? "text-success" : "text-destructive",
+          )}
+        >
+          {delta.change > 0 ? "▲" : "▼"} {deltaFormat(Math.abs(delta.change))} ({Math.abs(delta.pct).toFixed(1)}%)
+          {deltaLabel ? <span className="font-normal text-muted-foreground"> {deltaLabel}</span> : null}
+        </p>
+      ) : null}
     </motion.div>
   );
 
