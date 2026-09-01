@@ -5,6 +5,7 @@ import {
   Cell,
   Legend,
   Line,
+  LineChart,
   ComposedChart,
   Pie,
   PieChart,
@@ -284,5 +285,43 @@ export function HeatGrid({
         );
       })}
     </div>
+  );
+}
+
+export function LineTrend({
+  data,
+  series,
+  height = 320,
+  valueFormatter,
+}: {
+  data: Record<string, string | number>[];
+  series: { key: string; label: string; color?: string }[];
+  height?: number;
+  valueFormatter?: (n: number) => string;
+}) {
+  return (
+    <ResponsiveContainer width="100%" height={height}>
+      <LineChart data={data} margin={{ left: 4, right: 12 }}>
+        <CartesianGrid vertical={false} stroke="var(--border)" />
+        <XAxis dataKey="name" {...axisProps} />
+        <YAxis {...axisProps} tickFormatter={valueFormatter ? (v: number) => valueFormatter(v) : undefined} />
+        <Tooltip
+          {...tooltipStyle}
+          formatter={valueFormatter ? (v: number | string) => valueFormatter(Number(v)) : undefined}
+        />
+        <Legend wrapperStyle={{ fontSize: 11 }} />
+        {series.map((s, i) => (
+          <Line
+            key={s.key}
+            type="monotone"
+            dataKey={s.key}
+            name={s.label}
+            stroke={s.color ?? CHART_COLORS[i % CHART_COLORS.length]}
+            strokeWidth={2}
+            dot={{ r: 3 }}
+          />
+        ))}
+      </LineChart>
+    </ResponsiveContainer>
   );
 }

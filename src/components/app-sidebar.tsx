@@ -31,6 +31,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { LineChart } from "lucide-react";
 import { useFilters } from "@/lib/filter-store";
 
 const analytics = [
@@ -40,6 +41,7 @@ const analytics = [
   { title: "Gram Panchayat", url: "/gram-panchayat", icon: Building2 },
   { title: "Highest Consumers", url: "/consumers", icon: TrendingUp },
   { title: "Month Comparison", url: "/comparison", icon: CalendarRange },
+  { title: "GP Monthly Trends", url: "/gp-monthly", icon: LineChart },
 ];
 
 const technical = [
