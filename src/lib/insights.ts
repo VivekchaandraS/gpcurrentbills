@@ -144,6 +144,9 @@ export function buildInsights(rows: Record[], prevRows: Record[] = [], prevLabel
       ? `${topGpUnits.key} is the largest consuming Gram Panchayat with ${compactNum(topGpUnits.kwh)} kWh, while ${riskiestGp?.key} carries the highest composite risk score of ${riskiestGp?.riskScore}/100.`
       : "",
     `Average power factor across metered services is ${stats.avgPf.toFixed(2)}; ${criticalServices.length} service connections fall in the High or Critical AI risk bands, and ${inspection.length} services show consumption well above their peer group and merit physical inspection.`,
+    trend
+      ? `Against ${prevLabel || "the previous month"}, consumption ${trend.kwh.change >= 0 ? "rose" : "fell"} ${Math.abs(trend.kwh.pct).toFixed(1)}% and outstanding dues ${trend.due.change >= 0 ? "rose" : "fell"} ${Math.abs(trend.due.pct).toFixed(1)}% to ${compactInr(stats.due)}. ${num(spikes.length)} services more than 50% above their own last-month consumption and ${num(wentZero.length)} stopped recording units altogether.`
+      : "",
   ]
     .filter(Boolean)
     .join("\n\n");
