@@ -8,10 +8,13 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { records, meterStatusLabel, serviceTypeLabel } from "@/lib/data";
+import { MONTHS, meterStatusLabel, serviceTypeLabel } from "@/lib/data";
+import { useFilters } from "@/lib/filter-store";
 import {
   buildRiskContext,
   compactInr,
+  delta,
+  trendRisk,
   inr,
   median,
   num,
@@ -34,7 +37,7 @@ export const Route = createFileRoute("/service/$scno")({
     ],
   }),
   loader: ({ params }) => {
-    const found = records.some((r) => r.scno === params.scno);
+    const found = MONTHS.some((m) => m.records.some((r) => r.scno === params.scno));
     if (!found) throw notFound();
     return null;
   },
@@ -58,17 +61,29 @@ function ServiceNotFound() {
 
 function ServicePage() {
   const { scno } = Route.useParams();
-  const record = useMemo(() => records.find((r) => r.scno === scno), [scno]);
+  const { month, prevMonth } = useFilters();
+  const records = month.records;
+  const record = useMemo(() => records.find((r) => r.scno === scno), [records, scno]);
+  const prevRecord = useMemo(
+    () => prevMonth?.records.find((r) => r.scno === scno) ?? null,
+    [prevMonth, scno],
+  );
 
-  const ctx = useMemo(() => buildRiskContext(records), []);
+  const ctx = useMemo(() => buildRiskContext(records), [records]);
   const peers = useMemo(
     () => (record ? records.filter((r) => r.load === record.load && r.subCat === record.subCat && r.cat === record.cat) : []),
-    [record],
+    [records, record],
   );
 
   if (!record) return <ServiceNotFound />;
 
-  const risk = serviceRisk(record, ctx);
+  const baseRisk = serviceRisk(record, ctx);
+  const trend = trendRisk(prevRecord, record);
+  const risk = {
+    ...baseRisk,
+    score: Math.min(100, baseRisk.score + trend.extra),
+    reasons: [...baseRisk.reasons, ...trend.reasons],
+  };
   const peerMedian = median(peers.map((p) => p.kwh));
   const deviation = peerMedian > 0 ? ((record.kwh - peerMedian) / peerMedian) * 100 : 0;
   const gpRows = records.filter((r) => r.gp === record.gp);
@@ -178,6 +193,42 @@ function ServicePage() {
           <li>Record a monthly meter reading photograph for audit traceability.</li>
         </ul>
       </Card>
+
+      {prevRecord ? (
+        <Card className="glass-card p-5">
+          <h2 className="font-display text-lg font-semibold">
+            {prevMonth?.label} vs {month.label}
+          </h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { label: "Units (kWh)", d: delta(prevRecord.kwh, record.kwh), fmt: (n: number) => num(n), inverse: false },
+              { label: "Current bill", d: delta(prevRecord.bill, record.bill), fmt: compactInr, inverse: false },
+              { label: "Arrears", d: delta(prevRecord.arrears, record.arrears), fmt: compactInr, inverse: true },
+              { label: "Total due", d: delta(prevRecord.due, record.due), fmt: compactInr, inverse: true },
+              { label: "Power factor", d: delta(prevRecord.pf, record.pf), fmt: (n: number) => n.toFixed(2), inverse: false },
+              { label: "Maximum demand", d: delta(prevRecord.rmd, record.rmd), fmt: (n: number) => n.toFixed(2), inverse: true },
+            ].map((row) => {
+              const good = row.inverse ? row.d.change <= 0 : row.d.change >= 0;
+              return (
+                <div key={row.label} className="rounded-lg border p-3">
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground">{row.label}</p>
+                  <p className="mt-1 font-display text-lg font-semibold">{row.fmt(row.d.curr)}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {prevMonth?.label}: {row.fmt(row.d.prev)}
+                  </p>
+                  {row.d.change !== 0 ? (
+                    <p className={`mt-1 text-xs font-medium ${good ? "text-success" : "text-destructive"}`}>
+                      {row.d.change > 0 ? "\u25b2" : "\u25bc"} {row.fmt(Math.abs(row.d.change))} ({Math.abs(row.d.pct).toFixed(1)}%)
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-xs text-muted-foreground">No change</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+      ) : null}
 
       <Card className="glass-card p-5">
         <h2 className="font-display text-lg font-semibold">Service Details</h2>
