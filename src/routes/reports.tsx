@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useFilters } from "@/lib/filter-store";
 import { aggregate, compactInr, compactNum, downloadCsv, groupBy, num, peerAnalysis, pct } from "@/lib/analytics";
 import { buildInsights } from "@/lib/insights";
-import { BILL_MONTH, DISTRICT, serviceTypeLabel } from "@/lib/data";
+import { DISTRICT, serviceTypeLabel } from "@/lib/data";
 
 export const Route = createFileRoute("/reports")({
   head: () => ({
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/reports")({
 });
 
 function ReportsPage() {
-  const { filtered } = useFilters();
+  const { filtered, month } = useFilters();
   const stats = useMemo(() => aggregate("report", filtered), [filtered]);
   const byMandal = useMemo(() => groupBy(filtered, "mandal"), [filtered]);
   const byGp = useMemo(() => groupBy(filtered, "gp"), [filtered]);
@@ -116,7 +116,7 @@ function ReportsPage() {
     <div className="space-y-5">
       <PageHeader
         title="Reports & Exports"
-        subtitle={`${DISTRICT} · Billing month ${BILL_MONTH}`}
+        subtitle={`${DISTRICT} · Billing month ${month.label}`}
         action={
           <Button variant="outline" size="sm" onClick={() => window.print()}>
             <Printer className="mr-2 size-4" /> Print summary

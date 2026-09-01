@@ -19,7 +19,6 @@ import { LocationBreadcrumb } from "@/components/location-filter";
 import { FilterProvider, useFilters } from "@/lib/filter-store";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
-import { BILL_MONTH } from "@/lib/data";
 
 function NotFoundComponent() {
   return (
@@ -141,6 +140,7 @@ function ThemeToggle() {
 }
 
 function AppShell() {
+  const { month } = useFilters();
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-background">
@@ -151,7 +151,7 @@ function AppShell() {
               <div className="flex items-center gap-2">
                 <SidebarTrigger />
                 <span className="hidden text-xs font-medium text-muted-foreground sm:inline">
-                  Billing Month {BILL_MONTH}
+                  Billing Month {month.label}
                 </span>
               </div>
               <div className="flex min-w-0 justify-center">

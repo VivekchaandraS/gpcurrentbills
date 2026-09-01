@@ -4,6 +4,8 @@ import {
   buildRiskContext,
   compactInr,
   compactNum,
+  compareServices,
+  delta,
   groupBy,
   inr,
   num,
@@ -23,8 +25,21 @@ function best(rows: Record[], fn: (r: Record) => number): Record | undefined {
   return rows.reduce((a, b) => (fn(b) > fn(a) ? b : a));
 }
 
-export function buildInsights(rows: Record[]) {
+export function buildInsights(rows: Record[], prevRows: Record[] = [], prevLabel = "") {
   const stats = aggregate("scope", rows);
+  const prevStats = prevRows.length ? aggregate("scope", prevRows) : null;
+  const trend = prevStats
+    ? {
+        kwh: delta(prevStats.kwh, stats.kwh),
+        bill: delta(prevStats.bill, stats.bill),
+        arrears: delta(prevStats.arrears, stats.arrears),
+        due: delta(prevStats.due, stats.due),
+      }
+    : null;
+  const serviceTrends = prevRows.length ? compareServices(prevRows, rows) : [];
+  const spikes = serviceTrends.filter((s) => s.prev && s.curr && s.prev.kwh > 0 && s.kwh.pct > 50);
+  const duesUp = serviceTrends.filter((s) => s.prev && s.curr && s.due.change > 0);
+  const wentZero = serviceTrends.filter((s) => s.prev && s.curr && s.prev.kwh > 0 && s.curr.kwh === 0);
   const byGp = groupBy(rows, "gp");
   const byMandal = groupBy(rows, "mandal");
   const ctx = buildRiskContext(rows);
@@ -103,6 +118,23 @@ export function buildInsights(rows: Record[]) {
       detail: `${inspection.length} service connections consume significantly more electricity than comparable services of the same connected load, service type and tariff. Field verification is recommended.`,
       tone: "destructive" as const,
     },
+    trend && {
+      title: `Consumption vs ${prevLabel || "last month"}`,
+      detail: `Units moved ${trend.kwh.change >= 0 ? "up" : "down"} by ${compactNum(Math.abs(trend.kwh.change))} kWh (${Math.abs(trend.kwh.pct).toFixed(1)}%), with billing ${trend.bill.change >= 0 ? "rising" : "falling"} to ${compactInr(stats.bill)}.`,
+      tone: (trend.kwh.change > 0 ? "warning" : "success") as Insight["tone"],
+    },
+    trend && {
+      title: `Outstanding dues vs ${prevLabel || "last month"}`,
+      detail: `Total dues ${trend.due.change >= 0 ? "increased" : "reduced"} by ${compactInr(Math.abs(trend.due.change))} (${Math.abs(trend.due.pct).toFixed(1)}%), and arrears ${trend.arrears.change >= 0 ? "grew" : "eased"} by ${compactInr(Math.abs(trend.arrears.change))}. ${num(duesUp.length)} services carry a higher due than last month.`,
+      tone: (trend.due.change > 0 ? "destructive" : "success") as Insight["tone"],
+    },
+    spikes.length
+      ? {
+          title: "Month-on-month consumption spikes",
+          detail: `${num(spikes.length)} service connections consumed over 50% more than last month; ${num(wentZero.length)} meters that recorded units last month reported zero this month — verify meter health and readings.`,
+          tone: "destructive" as const,
+        }
+      : null,
   ].filter(Boolean) as Insight[];
 
   const narrative = [
@@ -112,12 +144,20 @@ export function buildInsights(rows: Record[]) {
       ? `${topGpUnits.key} is the largest consuming Gram Panchayat with ${compactNum(topGpUnits.kwh)} kWh, while ${riskiestGp?.key} carries the highest composite risk score of ${riskiestGp?.riskScore}/100.`
       : "",
     `Average power factor across metered services is ${stats.avgPf.toFixed(2)}; ${criticalServices.length} service connections fall in the High or Critical AI risk bands, and ${inspection.length} services show consumption well above their peer group and merit physical inspection.`,
+    trend
+      ? `Against ${prevLabel || "the previous month"}, consumption ${trend.kwh.change >= 0 ? "rose" : "fell"} ${Math.abs(trend.kwh.pct).toFixed(1)}% and outstanding dues ${trend.due.change >= 0 ? "rose" : "fell"} ${Math.abs(trend.due.pct).toFixed(1)}% to ${compactInr(stats.due)}. ${num(spikes.length)} services more than 50% above their own last-month consumption and ${num(wentZero.length)} stopped recording units altogether.`
+      : "",
   ]
     .filter(Boolean)
     .join("\n\n");
 
   return {
     stats,
+    prevStats,
+    trend,
+    spikes,
+    duesUp,
+    wentZero,
     insights,
     narrative,
     maxUnits,
