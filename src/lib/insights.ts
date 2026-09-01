@@ -23,8 +23,21 @@ function best(rows: Record[], fn: (r: Record) => number): Record | undefined {
   return rows.reduce((a, b) => (fn(b) > fn(a) ? b : a));
 }
 
-export function buildInsights(rows: Record[]) {
+export function buildInsights(rows: Record[], prevRows: Record[] = [], prevLabel = "") {
   const stats = aggregate("scope", rows);
+  const prevStats = prevRows.length ? aggregate("scope", prevRows) : null;
+  const trend = prevStats
+    ? {
+        kwh: delta(prevStats.kwh, stats.kwh),
+        bill: delta(prevStats.bill, stats.bill),
+        arrears: delta(prevStats.arrears, stats.arrears),
+        due: delta(prevStats.due, stats.due),
+      }
+    : null;
+  const serviceTrends = prevRows.length ? compareServices(prevRows, rows) : [];
+  const spikes = serviceTrends.filter((s) => s.prev && s.curr && s.prev.kwh > 0 && s.kwh.pct > 50);
+  const duesUp = serviceTrends.filter((s) => s.prev && s.curr && s.due.change > 0);
+  const wentZero = serviceTrends.filter((s) => s.prev && s.curr && s.prev.kwh > 0 && s.curr.kwh === 0);
   const byGp = groupBy(rows, "gp");
   const byMandal = groupBy(rows, "mandal");
   const ctx = buildRiskContext(rows);
