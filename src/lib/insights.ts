@@ -118,6 +118,23 @@ export function buildInsights(rows: Record[], prevRows: Record[] = [], prevLabel
       detail: `${inspection.length} service connections consume significantly more electricity than comparable services of the same connected load, service type and tariff. Field verification is recommended.`,
       tone: "destructive" as const,
     },
+    trend && {
+      title: `Consumption vs ${prevLabel || "last month"}`,
+      detail: `Units moved ${trend.kwh.change >= 0 ? "up" : "down"} by ${compactNum(Math.abs(trend.kwh.change))} kWh (${Math.abs(trend.kwh.pct).toFixed(1)}%), with billing ${trend.bill.change >= 0 ? "rising" : "falling"} to ${compactInr(stats.bill)}.`,
+      tone: (trend.kwh.change > 0 ? "warning" : "success") as Insight["tone"],
+    },
+    trend && {
+      title: `Outstanding dues vs ${prevLabel || "last month"}`,
+      detail: `Total dues ${trend.due.change >= 0 ? "increased" : "reduced"} by ${compactInr(Math.abs(trend.due.change))} (${Math.abs(trend.due.pct).toFixed(1)}%), and arrears ${trend.arrears.change >= 0 ? "grew" : "eased"} by ${compactInr(Math.abs(trend.arrears.change))}. ${num(duesUp.length)} services carry a higher due than last month.`,
+      tone: (trend.due.change > 0 ? "destructive" : "success") as Insight["tone"],
+    },
+    spikes.length
+      ? {
+          title: "Month-on-month consumption spikes",
+          detail: `${num(spikes.length)} service connections consumed over 50% more than last month; ${num(wentZero.length)} meters that recorded units last month reported zero this month — verify meter health and readings.`,
+          tone: "destructive" as const,
+        }
+      : null,
   ].filter(Boolean) as Insight[];
 
   const narrative = [
