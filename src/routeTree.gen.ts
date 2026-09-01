@@ -20,6 +20,7 @@ import { Route as MaximumDemandRouteImport } from './routes/maximum-demand'
 import { Route as MandalsRouteImport } from './routes/mandals'
 import { Route as LoadUtilisationRouteImport } from './routes/load-utilisation'
 import { Route as GramPanchayatRouteImport } from './routes/gram-panchayat'
+import { Route as GpMonthlyRouteImport } from './routes/gp-monthly'
 import { Route as FinancialRouteImport } from './routes/financial'
 import { Route as ExecutiveRouteImport } from './routes/executive'
 import { Route as ConsumersRouteImport } from './routes/consumers'
@@ -83,6 +84,11 @@ const GramPanchayatRoute = GramPanchayatRouteImport.update({
   path: '/gram-panchayat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GpMonthlyRoute = GpMonthlyRouteImport.update({
+  id: '/gp-monthly',
+  path: '/gp-monthly',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FinancialRoute = FinancialRouteImport.update({
   id: '/financial',
   path: '/financial',
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/financial': typeof FinancialRoute
+  '/gp-monthly': typeof GpMonthlyRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/load-utilisation': typeof LoadUtilisationRoute
   '/mandals': typeof MandalsRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/financial': typeof FinancialRoute
+  '/gp-monthly': typeof GpMonthlyRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/load-utilisation': typeof LoadUtilisationRoute
   '/mandals': typeof MandalsRoute
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/financial': typeof FinancialRoute
+  '/gp-monthly': typeof GpMonthlyRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/load-utilisation': typeof LoadUtilisationRoute
   '/mandals': typeof MandalsRoute
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/consumers'
     | '/executive'
     | '/financial'
+    | '/gp-monthly'
     | '/gram-panchayat'
     | '/load-utilisation'
     | '/mandals'
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/consumers'
     | '/executive'
     | '/financial'
+    | '/gp-monthly'
     | '/gram-panchayat'
     | '/load-utilisation'
     | '/mandals'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/consumers'
     | '/executive'
     | '/financial'
+    | '/gp-monthly'
     | '/gram-panchayat'
     | '/load-utilisation'
     | '/mandals'
@@ -250,6 +262,7 @@ export interface RootRouteChildren {
   ConsumersRoute: typeof ConsumersRoute
   ExecutiveRoute: typeof ExecutiveRoute
   FinancialRoute: typeof FinancialRoute
+  GpMonthlyRoute: typeof GpMonthlyRoute
   GramPanchayatRoute: typeof GramPanchayatRoute
   LoadUtilisationRoute: typeof LoadUtilisationRoute
   MandalsRoute: typeof MandalsRoute
@@ -343,6 +356,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GramPanchayatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gp-monthly': {
+      id: '/gp-monthly'
+      path: '/gp-monthly'
+      fullPath: '/gp-monthly'
+      preLoaderRoute: typeof GpMonthlyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/financial': {
       id: '/financial'
       path: '/financial'
@@ -402,6 +422,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConsumersRoute: ConsumersRoute,
   ExecutiveRoute: ExecutiveRoute,
   FinancialRoute: FinancialRoute,
+  GpMonthlyRoute: GpMonthlyRoute,
   GramPanchayatRoute: GramPanchayatRoute,
   LoadUtilisationRoute: LoadUtilisationRoute,
   MandalsRoute: MandalsRoute,
