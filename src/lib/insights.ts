@@ -4,6 +4,8 @@ import {
   buildRiskContext,
   compactInr,
   compactNum,
+  compareServices,
+  delta,
   groupBy,
   inr,
   num,
