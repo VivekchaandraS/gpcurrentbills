@@ -141,6 +141,7 @@ function ThemeToggle() {
 }
 
 function AppShell() {
+  const { month } = useFilters();
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-background">
