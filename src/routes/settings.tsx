@@ -7,7 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useFilters } from "@/lib/filter-store";
-import { BILL_MONTH, DISTRICT, records } from "@/lib/data";
+import { DISTRICT } from "@/lib/data";
 import { num } from "@/lib/analytics";
 
 export const Route = createFileRoute("/settings")({
@@ -28,7 +28,8 @@ export const Route = createFileRoute("/settings")({
 });
 
 function SettingsPage() {
-  const { theme, toggleTheme, favourites, toggleFavourite, filters, reset, setFilter } = useFilters();
+  const { theme, toggleTheme, favourites, toggleFavourite, filters, reset, setFilter, month } = useFilters();
+  const records = month.records;
 
   const activeFilters = Object.entries(filters).filter(([k, v]) => v && k !== "view") as [string, string][];
 
@@ -108,7 +109,7 @@ function SettingsPage() {
         <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["District", DISTRICT],
-            ["Billing month", BILL_MONTH],
+            ["Billing month", month.label],
             ["Service connections", num(records.length)],
             ["Gram Panchayats", num(new Set(records.map((r) => r.gp)).size)],
             ["Mandals", num(new Set(records.map((r) => r.mandal)).size)],

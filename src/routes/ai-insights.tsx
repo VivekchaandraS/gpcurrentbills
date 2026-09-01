@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useFilters } from "@/lib/filter-store";
 import { buildInsights, type Insight } from "@/lib/insights";
 import { compactInr, compactNum, downloadCsv, num } from "@/lib/analytics";
-import { BILL_MONTH, DISTRICT } from "@/lib/data";
+import { DISTRICT } from "@/lib/data";
 
 export const Route = createFileRoute("/ai-insights")({
   head: () => ({
@@ -38,8 +38,11 @@ const toneStyles: { [k in Insight["tone"]]: { wrap: string; icon: typeof Info } 
 };
 
 function AiInsightsPage() {
-  const { filtered } = useFilters();
-  const data = useMemo(() => buildInsights(filtered), [filtered]);
+  const { filtered, prevFiltered, month, prevMonth } = useFilters();
+  const data = useMemo(
+    () => buildInsights(filtered, prevFiltered, prevMonth?.label ?? ""),
+    [filtered, prevFiltered, prevMonth],
+  );
 
   const exportInsights = () =>
     downloadCsv(
@@ -52,7 +55,7 @@ function AiInsightsPage() {
     <div className="space-y-5">
       <PageHeader
         title="AI Insights"
-        subtitle={`Automated findings for ${DISTRICT} · Billing month ${BILL_MONTH}`}
+        subtitle={`Automated findings for ${DISTRICT} · Billing month ${month.label}`}
         action={
           <Button variant="outline" size="sm" onClick={exportInsights}>
             Export insights

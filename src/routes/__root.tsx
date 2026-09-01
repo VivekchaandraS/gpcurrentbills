@@ -19,7 +19,6 @@ import { LocationBreadcrumb } from "@/components/location-filter";
 import { FilterProvider, useFilters } from "@/lib/filter-store";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
-import { BILL_MONTH } from "@/lib/data";
 
 function NotFoundComponent() {
   return (
