@@ -153,6 +153,11 @@ export function buildInsights(rows: Record[], prevRows: Record[] = [], prevLabel
 
   return {
     stats,
+    prevStats,
+    trend,
+    spikes,
+    duesUp,
+    wentZero,
     insights,
     narrative,
     maxUnits,
