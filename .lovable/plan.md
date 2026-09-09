@@ -34,6 +34,16 @@ Only two billing months are loaded: JUL/26 and AUG/26. Real month-ahead predicti
 - Both respect the existing location and service-type filters, and both carry their own page titles and descriptions.
 - Sidebar gains an "Machine Learning" group with the two pages.
 
+## Python training scripts (separate files)
+
+A standalone `ml/` folder holds the real scikit-learn work, kept independent of the dashboard:
+
+- `ml/data_prep.py` — load the Excel files with pandas, inspect rows/columns/dtypes, clean missing values, duplicates and invalid numbers, and build the chronological monthly panel.
+- `ml/train_random_forest.py` — build features and the next-month target, chronological train/test split, `RandomForestRegressor.fit`, predict, report MAE / RMSE / R², print feature importance, plot actual vs predicted, and `joblib.dump(model, "gp_energyx_random_forest.pkl")`.
+- `ml/train_isolation_forest.py` — build the feature matrix, `IsolationForest.fit`, predict labels and `score_samples`, rank the most unusual services with GP / service / WW-SL / KWH / bill / PF / load, plot the score distribution and KWH-vs-bill scatter, and `joblib.dump(model, "gp_energyx_isolation_forest.pkl")`.
+- `ml/requirements.txt` and a short `ml/README.md` with the run commands.
+- Both scripts also write their results to JSON (`src/data/ml-forecast.json`, `src/data/ml-anomalies.json`) so the dashboard can display the scikit-learn output directly, alongside the live in-browser models.
+
 ## Technical notes
 
 - Both algorithms are written from scratch in TypeScript under `src/lib/ml/` (`random-forest.ts`, `isolation-forest.ts`, `dataset.ts`, `metrics.ts`) — no Python at runtime, no backend, no new dependencies.
