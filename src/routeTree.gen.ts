@@ -21,10 +21,12 @@ import { Route as MandalsRouteImport } from './routes/mandals'
 import { Route as LoadUtilisationRouteImport } from './routes/load-utilisation'
 import { Route as GramPanchayatRouteImport } from './routes/gram-panchayat'
 import { Route as GpMonthlyRouteImport } from './routes/gp-monthly'
+import { Route as ForecastRouteImport } from './routes/forecast'
 import { Route as FinancialRouteImport } from './routes/financial'
 import { Route as ExecutiveRouteImport } from './routes/executive'
 import { Route as ConsumersRouteImport } from './routes/consumers'
 import { Route as ComparisonRouteImport } from './routes/comparison'
+import { Route as AnomaliesRouteImport } from './routes/anomalies'
 import { Route as AiInsightsRouteImport } from './routes/ai-insights'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServiceScnoRouteImport } from './routes/service.$scno'
@@ -89,6 +91,11 @@ const GpMonthlyRoute = GpMonthlyRouteImport.update({
   path: '/gp-monthly',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForecastRoute = ForecastRouteImport.update({
+  id: '/forecast',
+  path: '/forecast',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FinancialRoute = FinancialRouteImport.update({
   id: '/financial',
   path: '/financial',
@@ -107,6 +114,11 @@ const ConsumersRoute = ConsumersRouteImport.update({
 const ComparisonRoute = ComparisonRouteImport.update({
   id: '/comparison',
   path: '/comparison',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnomaliesRoute = AnomaliesRouteImport.update({
+  id: '/anomalies',
+  path: '/anomalies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiInsightsRoute = AiInsightsRouteImport.update({
@@ -128,10 +140,12 @@ const ServiceScnoRoute = ServiceScnoRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-insights': typeof AiInsightsRoute
+  '/anomalies': typeof AnomaliesRoute
   '/comparison': typeof ComparisonRoute
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/financial': typeof FinancialRoute
+  '/forecast': typeof ForecastRoute
   '/gp-monthly': typeof GpMonthlyRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/load-utilisation': typeof LoadUtilisationRoute
@@ -149,10 +163,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-insights': typeof AiInsightsRoute
+  '/anomalies': typeof AnomaliesRoute
   '/comparison': typeof ComparisonRoute
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/financial': typeof FinancialRoute
+  '/forecast': typeof ForecastRoute
   '/gp-monthly': typeof GpMonthlyRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/load-utilisation': typeof LoadUtilisationRoute
@@ -171,10 +187,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ai-insights': typeof AiInsightsRoute
+  '/anomalies': typeof AnomaliesRoute
   '/comparison': typeof ComparisonRoute
   '/consumers': typeof ConsumersRoute
   '/executive': typeof ExecutiveRoute
   '/financial': typeof FinancialRoute
+  '/forecast': typeof ForecastRoute
   '/gp-monthly': typeof GpMonthlyRoute
   '/gram-panchayat': typeof GramPanchayatRoute
   '/load-utilisation': typeof LoadUtilisationRoute
@@ -194,10 +212,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ai-insights'
+    | '/anomalies'
     | '/comparison'
     | '/consumers'
     | '/executive'
     | '/financial'
+    | '/forecast'
     | '/gp-monthly'
     | '/gram-panchayat'
     | '/load-utilisation'
@@ -215,10 +235,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ai-insights'
+    | '/anomalies'
     | '/comparison'
     | '/consumers'
     | '/executive'
     | '/financial'
+    | '/forecast'
     | '/gp-monthly'
     | '/gram-panchayat'
     | '/load-utilisation'
@@ -236,10 +258,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ai-insights'
+    | '/anomalies'
     | '/comparison'
     | '/consumers'
     | '/executive'
     | '/financial'
+    | '/forecast'
     | '/gp-monthly'
     | '/gram-panchayat'
     | '/load-utilisation'
@@ -258,10 +282,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiInsightsRoute: typeof AiInsightsRoute
+  AnomaliesRoute: typeof AnomaliesRoute
   ComparisonRoute: typeof ComparisonRoute
   ConsumersRoute: typeof ConsumersRoute
   ExecutiveRoute: typeof ExecutiveRoute
   FinancialRoute: typeof FinancialRoute
+  ForecastRoute: typeof ForecastRoute
   GpMonthlyRoute: typeof GpMonthlyRoute
   GramPanchayatRoute: typeof GramPanchayatRoute
   LoadUtilisationRoute: typeof LoadUtilisationRoute
@@ -363,6 +389,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GpMonthlyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forecast': {
+      id: '/forecast'
+      path: '/forecast'
+      fullPath: '/forecast'
+      preLoaderRoute: typeof ForecastRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/financial': {
       id: '/financial'
       path: '/financial'
@@ -389,6 +422,13 @@ declare module '@tanstack/react-router' {
       path: '/comparison'
       fullPath: '/comparison'
       preLoaderRoute: typeof ComparisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anomalies': {
+      id: '/anomalies'
+      path: '/anomalies'
+      fullPath: '/anomalies'
+      preLoaderRoute: typeof AnomaliesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-insights': {
@@ -418,10 +458,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiInsightsRoute: AiInsightsRoute,
+  AnomaliesRoute: AnomaliesRoute,
   ComparisonRoute: ComparisonRoute,
   ConsumersRoute: ConsumersRoute,
   ExecutiveRoute: ExecutiveRoute,
   FinancialRoute: FinancialRoute,
+  ForecastRoute: ForecastRoute,
   GpMonthlyRoute: GpMonthlyRoute,
   GramPanchayatRoute: GramPanchayatRoute,
   LoadUtilisationRoute: LoadUtilisationRoute,
