@@ -51,6 +51,11 @@ const technical = [
   { title: "Peer Comparison", url: "/peer-comparison", icon: Scale },
 ];
 
+const machineLearning = [
+  { title: "Consumption Forecast", url: "/forecast", icon: Brain },
+  { title: "Anomaly Detection", url: "/anomalies", icon: Radar },
+];
+
 const governance = [
   { title: "Financial Analysis", url: "/financial", icon: IndianRupee },
   { title: "Risk Ranking", url: "/risk", icon: ShieldAlert },
