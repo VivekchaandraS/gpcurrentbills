@@ -120,7 +120,7 @@ export function LocationFilter() {
           <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
             Billing Month
           </span>
-          {MONTHS.map((m) => (
+          {[...MONTHS, ALL_MONTHS].map((m) => (
             <Button
               key={m.id}
               size="sm"
