@@ -2,6 +2,8 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
   BarChart3,
+  Brain,
+  Radar,
   Building2,
   FileText,
   Gauge,
@@ -110,6 +112,7 @@ export function AppSidebar() {
       <SidebarContent>
         {renderGroup("Analytics", analytics)}
         {renderGroup("Technical", technical)}
+        {renderGroup("Machine Learning", machineLearning)}
         {renderGroup("Governance", governance)}
         {favourites.length && !collapsed ? (
           <SidebarGroup>
