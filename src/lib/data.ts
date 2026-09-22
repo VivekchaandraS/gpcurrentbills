@@ -62,11 +62,50 @@ export const MONTHS: MonthMeta[] = [
 export const LATEST_MONTH = MONTHS[MONTHS.length - 1];
 export const DEFAULT_MONTH_ID = LATEST_MONTH.id;
 
+export const ALL_MONTHS_ID = "all";
+
+function buildAllMonths(): MonthMeta {
+  const byService = new Map<string, Record>();
+  MONTHS.forEach((m) => {
+    m.records.forEach((r) => {
+      const prev = byService.get(r.scno);
+      if (!prev) {
+        byService.set(r.scno, { ...r, billMonth: "ALL" });
+        return;
+      }
+      byService.set(r.scno, {
+        ...r,
+        billMonth: "ALL",
+        kwh: prev.kwh + r.kwh,
+        kvah: prev.kvah + r.kvah,
+        bill: prev.bill + r.bill,
+        ecCharge: prev.ecCharge + r.ecCharge,
+        fixCharge: prev.fixCharge + r.fixCharge,
+        lpSurcharge: prev.lpSurcharge + r.lpSurcharge,
+        rmd: Math.max(prev.rmd, r.rmd),
+        pf:
+          prev.kwh + r.kwh > 0
+            ? (prev.pf * prev.kwh + r.pf * r.kwh) / (prev.kwh + r.kwh)
+            : Math.max(prev.pf, r.pf),
+      });
+    });
+  });
+  return {
+    id: ALL_MONTHS_ID,
+    label: `All Months (${MONTHS.map((m) => m.label).join(" + ")})`,
+    records: Array.from(byService.values()),
+  };
+}
+
+export const ALL_MONTHS: MonthMeta = buildAllMonths();
+
 export function monthById(id: string): MonthMeta {
+  if (id === ALL_MONTHS_ID) return ALL_MONTHS;
   return MONTHS.find((m) => m.id === id) ?? LATEST_MONTH;
 }
 
 export function previousMonth(id: string): MonthMeta | null {
+  if (id === ALL_MONTHS_ID) return null;
   const i = MONTHS.findIndex((m) => m.id === id);
   return i > 0 ? MONTHS[i - 1] : null;
 }
